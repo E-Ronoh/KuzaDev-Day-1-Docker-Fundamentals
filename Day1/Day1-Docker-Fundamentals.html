@@ -1,1 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Day 1 - Introduction to Docker</title>
+</head>
+<body>
+
+<h1>Day 1: Introduction to Docker and Containerization</h1>
+
+<h2>1. Introduction to Docker</h2>
+
+<p>Docker is a platform that allows developers to build, package, and run applications inside containers. Containers provide an environment where an application and its dependencies are packaged together, making it easier to run the application consistently across different computers.</p>
+
+<p>Docker helps developers avoid situations where an application works on one computer but fails on another because of differences in software, configurations, or dependencies.</p>
+
+<h2>2. What Problems Does Docker Solve?</h2>
+
+<p>Docker addresses several challenges in software development and deployment:</p>
+
+<ul>
+    <li><strong>Environment differences:</strong> Applications may behave differently on different computers. Docker helps provide a consistent environment.</li>
+    <li><strong>Dependency problems:</strong> Applications require specific software packages and libraries. Docker packages these dependencies with the application.</li>
+    <li><strong>Deployment difficulties:</strong> Docker makes it easier to move applications between development, testing, and production environments.</li>
+    <li><strong>Resource usage:</strong> Containers generally use fewer resources than traditional virtual machines because they share the host operating system kernel.</li>
+    <li><strong>Application isolation:</strong> Containers provide separate environments for applications and their processes.</li>
+</ul>
+
+<h2>3. What Is Containerization?</h2>
+
+<p>Containerization is the process of packaging an application together with its dependencies so that it can run consistently in different environments.</p>
+
+<p>Docker uses containerization to make applications easier to develop, test, share, and deploy.</p>
+
+<h2>4. Docker Image vs Docker Container</h2>
+
+<p><strong>Docker Image:</strong> An image is a read-only template containing the application and the instructions and dependencies required to run it.</p>
+
+<p><strong>Docker Container:</strong> A container is a running or stopped instance of a Docker image. It provides an isolated environment in which the application executes.</p>
+
+<p>For example, an Ubuntu image can be used to create several Ubuntu containers. Each container is an instance created from the same image.</p>
+
+<h2>5. Containerization vs Virtualization</h2>
+
+<p>Containerization and virtualization both provide isolated environments for running applications, but they work differently.</p>
+
+<p><strong>Containerization:</strong> Containers share the host operating system kernel while maintaining separate application environments. This generally makes them lightweight and quick to start.</p>
+
+<p><strong>Virtualization:</strong> Virtual machines run their own operating systems on virtualized hardware managed by a hypervisor. They generally require more resources than containers.</p>
+
+<table border="1">
+    <tr>
+        <th>Containerization</th>
+        <th>Virtualization</th>
+    </tr>
+    <tr>
+        <td>Shares the host operating system kernel.</td>
+        <td>Each virtual machine runs its own operating system.</td>
+    </tr>
+    <tr>
+        <td>Generally lightweight.</td>
+        <td>Generally uses more resources.</td>
+    </tr>
+    <tr>
+        <td>Usually starts quickly.</td>
+        <td>Usually takes longer to start.</td>
+    </tr>
+    <tr>
+        <td>Uses container images.</td>
+        <td>Uses virtual machine images.</td>
+    </tr>
+</table>
+
+<h2>6. What Is a Docker Registry?</h2>
+
+<p>A Docker registry is a platform used to store and distribute Docker images. Developers can upload images to a registry and download them when needed.</p>
+
+<p><strong>Docker Hub</strong> is a popular public cloud-based Docker registry. It provides access to images created and shared by other developers.</p>
+
+<p>Examples of images available on Docker Hub include:</p>
+
+<ul>
+    <li><code>ubuntu</code> - An Ubuntu operating system image.</li>
+    <li><code>httpd</code> - An Apache HTTP Server image.</li>
+    <li><code>mysql</code> - A MySQL database image.</li>
+    <li><code>python</code> - A Python programming environment image.</li>
+</ul>
+
+<h2>7. Basic Docker Commands</h2>
+
+<p>The following commands introduce some of the basic Docker operations:</p>
+
+<table border="1">
+    <tr>
+        <th>Command</th>
+        <th>Purpose</th>
+    </tr>
+    <tr>
+        <td><code>docker --version</code></td>
+        <td>Displays the installed Docker version.</td>
+    </tr>
+    <tr>
+        <td><code>docker run hello-world</code></td>
+        <td>Tests Docker by running the Hello World container.</td>
+    </tr>
+    <tr>
+        <td><code>docker images</code></td>
+        <td>Lists Docker images stored locally.</td>
+    </tr>
+    <tr>
+        <td><code>docker ps</code></td>
+        <td>Displays currently running containers.</td>
+    </tr>
+    <tr>
+        <td><code>docker ps -a</code></td>
+        <td>Displays all containers, including stopped ones.</td>
+    </tr>
+    <tr>
+        <td><code>docker pull ubuntu</code></td>
+        <td>Downloads the Ubuntu image from a registry.</td>
+    </tr>
+    <tr>
+        <td><code>docker run -it ubuntu bash</code></td>
+        <td>Starts an interactive Ubuntu container.</td>
+    </tr>
+    <tr>
+        <td><code>docker stop CONTAINER_ID</code></td>
+        <td>Stops a running container.</td>
+    </tr>
+    <tr>
+        <td><code>docker rm CONTAINER_ID</code></td>
+        <td>Removes a container.</td>
+    </tr>
+    <tr>
+        <td><code>docker rmi IMAGE_NAME</code></td>
+        <td>Removes a local Docker image.</td>
+    </tr>
+</table>
+
+<h2>8. Practical Exercise: Running Your First Container</h2>
+
+<p>The first practical exercise introduced running a Docker container on the local computer.</p>
+
+<p><strong>Step 1: Check the Docker version</strong></p>
+<pre>docker --version</pre>
+
+<p><strong>Step 2: Run the Hello World container</strong></p>
+<pre>docker run hello-world</pre>
+
+<p>This command checks whether Docker can retrieve and run an image successfully.</p>
+
+<p><strong>Step 3: Run an Ubuntu container</strong></p>
+<pre>docker run -it ubuntu bash</pre>
+
+<p>This starts an interactive Ubuntu container and opens its command-line environment.</p>
+
+<p><strong>Step 4: Inspect containers</strong></p>
+<pre>docker ps</pre>
+<pre>docker ps -a</pre>
+
+<p>These commands help identify running and stopped containers.</p>
+
+<p><strong>Step 5: Inspect downloaded images</strong></p>
+<pre>docker images</pre>
+
+<p>This displays the images available on the local computer.</p>
+
+<h2>9. Cleaning Up Docker Resources</h2>
+
+<p>Docker provides commands for stopping and removing containers that are no longer required.</p>
+
+<pre>docker stop CONTAINER_ID</pre>
+<pre>docker rm CONTAINER_ID</pre>
+
+<p>Images can also be removed when they are no longer needed:</p>
+
+<pre>docker rmi IMAGE_NAME</pre>
+
+<p>It is important to understand the difference between removing a container and removing an image. Removing a container does not automatically remove the image used to create it.</p>
+
+<h2>10. Key Lessons Learned</h2>
+
+<ul>
+    <li>Docker is used to build, package, and run applications in containers.</li>
+    <li>Images are templates used to create containers.</li>
+    <li>Containers provide isolated environments for running applications.</li>
+    <li>Containerization generally requires fewer resources than traditional virtualization.</li>
+    <li>Docker Hub provides a platform for storing and sharing images.</li>
+    <li>Docker commands help developers manage images and containers.</li>
+    <li>Containers can be stopped and removed when they are no longer needed.</li>
+</ul>
+
+<h2>Conclusion</h2>
+
+<p>Day 1 introduced the fundamentals of Docker and containerization. The practical exercises provided an opportunity to run the first Docker containers, inspect images, understand container operations, and perform basic cleanup. These concepts provided the foundation for the later practical exercises involving custom images, volumes, Docker Compose, networking, and publishing images to Docker Hub.</p>
+
+</body>
+</html>
 
